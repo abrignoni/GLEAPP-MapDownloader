@@ -17,8 +17,9 @@ machine. GLEAPP itself never goes online; this tool is the part that does.
   notarised by Apple. For the command line, run the executable inside the app:
   `"/Applications/GLEAPP Map Downloader.app/Contents/MacOS/GLEAPP-MapDownloader" --help`.
 - **Windows and Linux**: the same release has a single executable for each (x64 and
-  arm64). Unzip and run. They are not code signed; the `README.txt` inside says what
-  Windows will ask the first time.
+  arm64). Unzip and run. The Windows executables are code signed as Alexis Brignoni
+  (earlier releases are not); the Linux ones are not signed. The `README.txt` inside says
+  what to do the first time.
 - **Python**: `python3 mapdownloader.py`, Python 3.10 or later. The window needs Tk, which
   some Linux distributions package separately (`python3-tk` on Debian and Ubuntu).
 
