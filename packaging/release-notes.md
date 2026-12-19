@@ -8,6 +8,6 @@ GLEAPP-MapDownloader {{VERSION}}: standalone executables of `mapdownloader.py`, 
 
 Each Windows and Linux archive holds the tool, `README.txt`, `LICENSE` and `SHA256SUMS.txt`. `SHA256SUMS.txt` beside the downloads covers every download and `mapdownloader.py`. Before it was attached, each executable (on macOS, the app before and after signing, and again from inside the finished disk image) downloaded an area from a synthetic planet served on the build machine and wrote the same bytes as `python mapdownloader.py`, and its window stayed open when started with no arguments.
 
-The Windows and Linux executables are not code signed: Windows SmartScreen will ask once, and the README inside says what to do. Unzip to a local folder rather than running from a network share.
+The Windows executables are code signed as Alexis Brignoni, and each was run again after signing on its own architecture. The Linux executables are not signed. The README inside says what to do the first time. Unzip to a local folder rather than running from a network share.
 
 `mapdownloader.py` needs nothing built: `python3 mapdownloader.py` works on macOS, Linux and Windows with Python 3.10 or later and the standard library alone (the window needs Tk, which some Linux distributions package separately). See the README for what it downloads and the license of the map data.

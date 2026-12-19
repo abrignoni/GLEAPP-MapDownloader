@@ -26,9 +26,10 @@ the ODbL; credit it wherever the map is shown.
 
 It installs nothing and needs no administrator rights. It is built from
 mapdownloader.py in https://github.com/abrignoni/GLEAPP-MapDownloader by the
-repository's own GitHub Actions workflow, and is not code signed:
+repository's own GitHub Actions workflow. On Windows it is code signed as
+Alexis Brignoni; on Linux it is not signed:
 
-  Windows   SmartScreen may ask once before running it. Unzip to a local
+  Windows   SmartScreen may still ask once before running it. Unzip to a local
             folder rather than running from a network share.
   Linux     mark the file executable if the archive did not keep the bit:
                 chmod +x GLEAPP-MapDownloader
