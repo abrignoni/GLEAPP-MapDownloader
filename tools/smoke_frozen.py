@@ -8,7 +8,9 @@ served on 127.0.0.1, and the same area is downloaded once through `python mapdow
 and once through the executable: the two files must be byte-identical. --version and
 --list-regions must agree too. Last, the executable is started with no arguments and must
 still be running, with its window open, a few seconds later; on Linux run this under
-xvfb-run so there is a display. On macOS, --screenshot saves the screen while the window
+xvfb-run so there is a display. On Windows it is started as a double-click starts it, and
+must open no terminal window, and from a terminal, where it must print
+(tools/windows_start.py). On macOS, --screenshot saves the screen while the window
 is open, for looking at the window without a Mac at hand.
 """
 
@@ -40,11 +42,7 @@ def window_stays_open(exe: str, seconds: float = 8.0, screenshot: str | None = N
             sys.exit(f"the window closed on its own (exit {proc.returncode})\n{out[-2000:]}\n{err[-4000:]}")
     finally:
         if proc.poll() is None:
-            if sys.platform == "win32":        # a one-file build runs as a parent and a child
-                subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)],
-                               capture_output=True, check=False)
-            else:
-                proc.terminate()
+            proc.terminate()
             try:
                 proc.wait(timeout=20)
             except subprocess.TimeoutExpired:
@@ -70,7 +68,8 @@ def main(argv: list[str]) -> int:
     built_version = run([exe, "--version"]).strip()
     print("source:", source_version, "| built:", built_version)
     assert built_version == source_version, (built_version, source_version)
-    assert run(py + ["--list-regions"]) == run([exe, "--list-regions"])
+    regions = run(py + ["--list-regions"])
+    assert regions == run([exe, "--list-regions"])
 
     with tempfile.TemporaryDirectory() as tmp, sp.serve({"planet.pmtiles": sp.build_planet()}) as base:
         url = base + "planet.pmtiles"
@@ -85,7 +84,11 @@ def main(argv: list[str]) -> int:
             print("the files differ")
             return 1
         assert tiles > 1000, tiles
-    window_stays_open(exe, screenshot=screenshot)
+    if sys.platform == "win32":
+        import windows_start                    # pylint: disable=import-outside-toplevel
+        windows_start.check(exe, regions.splitlines()[-1].strip())
+    else:
+        window_stays_open(exe, screenshot=screenshot)
     print("the executable wrote the same file as the source")
     return 0
 

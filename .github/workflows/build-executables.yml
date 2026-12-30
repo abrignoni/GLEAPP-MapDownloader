@@ -107,9 +107,14 @@ jobs:
         working-directory: src
         shell: bash
         run: |
-          # Windows: no console window beside the GUI; the command line still runs but prints nothing
-          CONSOLE=--console; [ "$RUNNER_OS" = "Windows" ] && CONSOLE=--windowed
-          pyinstaller --noconfirm --clean --onefile $CONSOLE --icon packaging/icon.ico --name "$NAME" mapdownloader.py
+          # A console program, so the command line prints. On Windows the manifest keeps a
+          # double-click from opening a terminal beside the window (Windows 11 24H2 and
+          # later), and hide-early hides the one that older versions open.
+          console=(--console)
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            console+=(--hide-console hide-early --manifest "$GITHUB_WORKSPACE/ci/packaging/windows.manifest")
+          fi
+          pyinstaller --noconfirm --clean --onefile "${console[@]}" --icon packaging/icon.ico --name "$NAME" mapdownloader.py
           ext=""; [ "$RUNNER_OS" = "Windows" ] && ext=".exe"
           echo "BIN=src/dist/$NAME$ext" >> "$GITHUB_ENV"
 

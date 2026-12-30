@@ -19,9 +19,11 @@ machine. GLEAPP itself never goes online; this tool is the part that does.
 - **Windows and Linux**: the same release has a single executable for each (x64 and
   arm64). Unzip and run. The Windows executables are code signed as Alexis Brignoni
   (earlier releases are not); the Linux ones are not signed. The `README.txt` inside says
-  what to do the first time. The Windows executable is built without a console, so
-  no terminal window opens beside the window; from the command line it runs and writes its
-  file but prints nothing. For progress output on Windows, run `mapdownloader.py` with Python.
+  what to do the first time. Releases after 0.2.0 open only the tool's window when
+  double-clicked on Windows 11 24H2 and later. On older Windows a terminal window can show
+  for a moment, or stay minimized where Windows Terminal is the default; leave that one
+  open while the tool runs. Started from a terminal, the command line prints its progress
+  and errors there.
 - **Python**: `python3 mapdownloader.py`, Python 3.10 or later. The window needs Tk, which
   some Linux distributions package separately (`python3-tk` on Debian and Ubuntu).
 
