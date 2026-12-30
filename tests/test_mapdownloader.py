@@ -262,6 +262,16 @@ def test_window_downloads_the_box_shown_not_an_earlier_size_check(url, tmp_path,
             area.set("Exact box…")
             area.event_generate("<<ComboboxSelected>>")
             root.update()
+            if "readonly" in box.state():
+                # Tk 8.6.18 on macOS (Python 3.13 on the runner) did not deliver this
+                # event to the withdrawn window, so the box kept its preset and the test
+                # typed into a read-only field. Map the window off-screen and send it again.
+                root.geometry("+-3000+-3000")
+                root.deiconify()
+                root.update()
+                area.event_generate("<<ComboboxSelected>>")
+                root.update()
+            assert "readonly" not in box.state(), "the window did not switch to Exact box"
             put(box, first)
             put(save_to, str(out))
             button["Check size"].invoke()
